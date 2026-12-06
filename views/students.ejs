@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial
+scale=1.0"> 
+    <title>Students</title> 
+</head> 
+<body> 
+
+    <%- include('partials/header') %> 
+
+    <h1>Student List</h1> 
+
+    <%- include('partials/footer') %> 
+</body> 
+
+
+<ul> 
+    <% students.forEach(student => { %> 
+        <li> 
+            <%= student.name %> - 
+            <%= student.course %> 
+        </li>
+    <% }); %> 
+</ul> 
+
+<% if (students.length > 0) { %> 
+    <p>There are students registered in the system.</p> 
+<% } else { %> 
+    <p>No students found.</p> 
+<% } %> 
+</html>

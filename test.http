@@ -1,0 +1,34 @@
+###Get books
+GET http://localhost:3000/books/
+Authorization: Bearer 12345
+x-user-role: Faculty 
+
+###Add books
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "id": 8,
+  "book_title": "Lucy and the Prince of Peace",
+  "author": "Kalebhee",
+  "category": "Fiction",
+  "publication_year": 2016,
+  "availability": "borrowed"
+}
+
+###Update books
+PUT http://localhost:3000/books/8
+Content-Type: application/json
+
+{
+   "id": 8, 
+   "book_title": "Lucy and the Prince of Peace", 
+   "author": "Kreiah", 
+   "category": "Fiction", 
+   "publication_year": 1920, 
+   "availability": "borrowed"
+}
+
+
+###Delete books
+DELETE http://localhost:3000/books/8

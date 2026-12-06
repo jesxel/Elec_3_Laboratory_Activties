@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main>
+        <h1>Welcome, <%= student.name %></h1>
+
+        <p>Course: <%= student.course %></p>
+        <p>Year Level: <%= student.year %></p>
+
+        <% if (students.length > 0) { %>
+            <p>Total Students: <%= students.length %></p>
+        <% } else { %>
+            <p>Total Students: 0</p>
+        <% } %>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
