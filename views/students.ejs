@@ -1,33 +1,48 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-<head> 
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial
-scale=1.0"> 
-    <title>Students</title> 
-</head> 
-<body> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+<body>
 
-    <%- include('partials/header') %> 
+    <%- include('partials/header') %>
 
-    <h1>Student List</h1> 
+    <h1>Student List</h1>
 
-    <%- include('partials/footer') %> 
-</body> 
+    <% if (students.length === 0) { %>
+        <p>No student records found.</p>
+    <% } else { %>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Section</th>
+                    <th>Contact Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% students.forEach(student => { %>
+                    <tr>
+                        <td><%= student.studentId %></td>
+                        <td><%= student.name %></td>
+                        <td><%= student.email %></td>
+                        <td><%= student.course %></td>
+                        <td><%= student.year %></td>
+                        <td><%= student.section %></td>
+                        <td><%= student.contactNumber %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <p>There are students registered in the system.</p>
+    <% } %>
 
-
-<ul> 
-    <% students.forEach(student => { %> 
-        <li> 
-            <%= student.name %> - 
-            <%= student.course %> 
-        </li>
-    <% }); %> 
-</ul> 
-
-<% if (students.length > 0) { %> 
-    <p>There are students registered in the system.</p> 
-<% } else { %> 
-    <p>No students found.</p> 
-<% } %> 
+    <%- include('partials/footer') %>
+</body>
 </html>

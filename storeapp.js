@@ -1,5 +1,12 @@
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
+const mongoose = require('mongoose');
+const connectDB = require('./config/db');
+const Student = require('./models/Student');
+const studentRoutes = require('./routes/studentRoutes');
+
 app.set('view engine', 'ejs'); 
 const logRequests = require('./middleware/logger'); 
 const authenticateUser = require('./middleware/auth'); 
@@ -7,7 +14,7 @@ const checkRole = require('./middleware/role');
 const errorHandler = require('./middleware/errorHandler'); 
 app.use(logRequests);
 
-const port = 3000; 
+const PORT = process.env.PORT || 3443;
 app.use(express.json());    
 
 let students = [
@@ -58,17 +65,24 @@ app.get('/', (req, res) => {
     res.render('index', { student }); 
 }); 
 
-app.get('/students/view', (req, res) => { 
-res.render('students', { students }); 
-}); 
-
-app.get('/dashboard', (req, res) => {
-    const student = students[0];
-
-    res.render('dashboard', {
-        student,
-        students
-    });
+app.get('/students/view', async (req, res, next) => {
+    try {
+        const students = await Student.find().lean();
+        res.render('students', { students });
+    } catch (error) {
+        next(error);
+    }
+});
+app.get('/dashboard', async (req, res, next) => {
+    try {
+        const students = await Student.find().lean();
+        res.render('dashboard', {
+            student: students[0] || null,
+            students
+        });
+    } catch (error) {
+        next(error);
+    }
 });
 
 app.get( 
@@ -140,7 +154,29 @@ app.delete('/books/:id', (req, res) => {
     }
 }); 
 
-app.use(errorHandler);
-app.listen(port, () => {
-    console.log(`Store App is running on http://localhost:${port}`);
+app.get('/test-db', (req, res) => {
+    const connected = mongoose.connection.readyState === 1;
+    res.status(connected ? 200 : 503).json({
+        database: mongoose.connection.name || null, connected
+    });
 });
+
+
+app.use('/students', studentRoutes);
+
+app.use(errorHandler);
+const startServer = async () => {
+    try {
+        await connectDB();
+        await Student.init(); // wait for the unique email index
+        app.listen(PORT, () => {
+            console.log(`Server running at http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error('Startup failed:', error.message);
+        console.error(error.reason);   // idagdag ito
+        process.exit(1);
+    }
+};
+
+startServer();

@@ -32,3 +32,166 @@ Content-Type: application/json
 
 ###Delete books
 DELETE http://localhost:3000/books/8
+
+@baseUrl = http://localhost:3443
+@studentId = 6b17892f8080ef48f8465eec
+### 1 Create a student
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "Jade Francisco",
+  "email": "sajademple@example.com",
+  "course": "BSIT",
+  "year": 4
+}
+
+### 2 Read all students
+GET {{baseUrl}}/students
+
+### 3 Read one student
+GET {{baseUrl}}/students/{{studentId}}
+
+### 4 Update the student
+PUT {{baseUrl}}/students/{{studentId}}
+Content-Type: application/json
+
+{
+  "name": "Jade Francisco",
+  "email": "jademple@example.com",
+  "course": "BSBA",
+  "year": 4
+}
+
+### 5 Duplicate email (expect 409, run BEFORE deleting)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "Jade Francisco",
+  "email": "jademple@example.com",
+  "course": "BSBA",
+  "year": 4
+}
+
+### 6 Invalid request body (expect 400)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "course": "",
+  "year": 10
+}
+
+### 7 Invalid ID format (expect 400)
+GET {{baseUrl}}/students/not-a-valid-id
+
+### 8 Delete the created record (expect 200)
+DELETE {{baseUrl}}/students/{{studentId}}
+
+### 9 Confirm the record no longer exists (expect 404)
+GET {{baseUrl}}/students/{{studentId}}
+
+### 10 Delete the same ID again (expect 404)
+DELETE {{baseUrl}}/students/{{studentId}}
+
+###Final Challenge Test Cases
+
+### FC1 Create with new fields 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00001",
+  "name": "Maria Deborah",
+  "email": "mariad@example.com",
+  "course": "BSIT",
+  "year": 4,
+  "section": "A",
+  "contactNumber": "09143345679"
+}
+
+### FC2 Update with new fields 
+PUT {{baseUrl}}/students/{{studentId}}
+Content-Type: application/json
+
+{
+  "studentId": "2026-00001",
+  "name": "Maria Santos",
+  "email": "mariad@example.com",
+  "course": "BSIT",
+  "year": 4,
+  "section": "B",
+  "contactNumber": "09143345679"
+}
+
+### FC3 Missing studentId 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "name": "No Id",
+  "email": "noid@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### FC4 Duplicate studentId 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00001",
+  "name": "Dup Id",
+  "email": "dupid@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### FC5 Invalid email 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00002",
+  "name": "Bad Email",
+  "email": "not-an-email",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### FC6 Invalid year 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00003",
+  "name": "Bad Year",
+  "email": "badyear@example.com",
+  "course": "BSIT",
+  "year": 9,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### FC7 Invalid contact number 
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00004",
+  "name": "Bad Contact",
+  "email": "badcontact@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "12345"
+}
