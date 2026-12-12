@@ -1,10 +1,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-    :root { --bg:#f6f8f7; --surface:#fff; --ink:#17211d; --muted:#5d6b65; --line:#dfe5e2; --accent:#176b4d; --tint:#e8f3ee; }
+    :root { --bg:#f4f6fb; --surface:#fff; --ink:#14213d; --muted:#5b6478; --line:#e1e5ee; --accent:#2f55d4; --tint:#ebefff; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
-           font: 16px/1.6 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; }
+           font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
 
     .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
     .bar { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap;
@@ -41,6 +41,18 @@
              background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
 
     .site-footer { border-top: 1px solid var(--line); padding: 20px 24px; text-align: center; color: var(--muted); font-size: 0.875rem; }
+    .site-header { background: var(--ink); border: 0; }
+    .bar { padding-top: 18px; padding-bottom: 18px; }
+    .site-header h1 { color: #fff; }
+    nav a { color: #c5cde0; }
+    nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    nav a:focus-visible { outline-color: #fff; }
+    .hero { background: var(--ink); color: #fff; border-top: 1px solid rgba(255,255,255,.12); padding: 40px 24px 104px; }
+    .hero > div { max-width: 1052px; margin: 0 auto; }
+    .hero h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero p { color: #c5cde0; }
+    .page.overlap { padding-top: 0; margin-top: -64px; }
+    .overlap .table-wrap, .overlap .empty { margin-top: 0; border: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(20,33,61,.1); }
 </style>
 
 <header class="site-header">

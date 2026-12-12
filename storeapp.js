@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -79,13 +78,28 @@ app.get('/Welcome-PSU', (req, res) => {
     res.send('Welcome to PSU-BC Library');
 });
 
-app.get('/', (req, res) => {
-    const student = {
-        name: 'Juan Dela Cruz',
-        course: 'BSIT',
-        year: 1
-    };
-    res.render('index', { student });
+app.get('/', async (req, res, next) => {
+    try {
+        const students = await Student.find().select('name course year createdAt').sort({ createdAt: -1 }).lean();
+
+        // count students per course
+        const perCourse = {};
+        students.forEach(s => {
+            const course = s.course.toUpperCase();
+            perCourse[course] = (perCourse[course] || 0) + 1;
+        });
+
+        const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+        res.render('index', {
+            student: students[0] || { name: 'N/A', course: 'N/A', year: 'N/A' },
+            totalStudents: students.length,
+            courses: Object.entries(perCourse),
+            recentStudents: students.filter(s => s.createdAt >= weekAgo).length
+        });
+    } catch (error) {
+        next(error);
+    }
 });
 
 
@@ -102,7 +116,7 @@ app.get('/dashboard', async (req, res, next) => {
     try {
         const students = await Student.find().lean();
         res.render('dashboard', {
-            student: students[0] || null,
+            student: students[0] || { name: 'N/A', course: 'N/A', year: 'N/A' },
             students
         });
     } catch (error) {

@@ -9,8 +9,14 @@
 
     <%- include('partials/header') %>
 
-    <div class="page">
-    <h1>Student List</h1>
+    <section class="hero">
+        <div>
+            <h1>Student List</h1>
+            <p>All registered student records</p>
+        </div>
+    </section>
+
+    <div class="page overlap">
 
     <% if (students.length === 0) { %>
         <p class="empty">No student records found.</p>

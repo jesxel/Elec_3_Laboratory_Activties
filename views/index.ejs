@@ -6,20 +6,88 @@
 <title>My Express Application</title> 
 </head> 
 <body> 
-    <%- include('partials/header') %> 
-    
-    <div class="page">
-        <h1>Welcome to My Express Application</h1>
-        <p class="subtitle">This page is rendered using EJS.</p>
+    <%- include('partials/header') %>
+    <style>
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .summary article, .panel { background: var(--surface); border-radius: 16px; box-shadow: 0 10px 30px rgba(20,33,61,.1); }
+        .summary article { display: flex; align-items: center; gap: 18px; padding: 24px; }
+        .summary p { color: var(--muted); font-size: .9rem; }
+        .summary strong { display: block; color: var(--ink); font-size: 2.2rem; line-height: 1.2; }
+        .icon { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 14px; background: var(--tint); color: var(--accent); }
+        .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 20px; }
+        .panel { padding: 28px; }
+        .panel h2 { margin-bottom: 4px; }
+        .hint { color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
+        .course { margin-bottom: 22px; }
+        .course div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-weight: 600; }
+        .course small { color: var(--muted); font-weight: 500; }
+        progress { display: block; width: 100%; height: 12px; appearance: none; border: 0; border-radius: 12px; overflow: hidden; background: var(--tint); }
+        progress::-webkit-progress-bar { background: var(--tint); }
+        progress::-webkit-progress-value { background: var(--accent); border-radius: 12px; }
+        progress::-moz-progress-bar { background: var(--accent); }
+        .profile { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+        .avatar { display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.3rem; font-weight: 700; }
+        .profile b { font-size: 1.2rem; }
+        .panel dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        .panel dl div { background: var(--bg); border-radius: 12px; padding: 14px 16px; }
+        .panel dt { color: var(--muted); font-size: .85rem; }
+        .panel dd { font-weight: 700; }
+    </style>
 
-        <section class="card">
-            <h2>Student Information</h2>
-            <p><span class="label">Name:</span> <%= student.name %></p>
-            <p><span class="label">Course:</span> <%= student.course %></p>
-            <p><span class="label">Year Level:</span> <%= student.year %></p>
-        </section>
+    <section class="hero">
+        <div>
+            <h1>Welcome to My Express Application</h1>
+            <p>This page is rendered using EJS.</p>
+        </div>
+    </section>
+
+    <div class="page overlap">
+        <div class="summary">
+            <article>
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.5.6 4 2.6 4 6"/></svg></span>
+                <p>Total Students <strong><%= totalStudents %></strong></p>
+            </article>
+            <article>
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg></span>
+                <p>Courses <strong><%= courses.length %></strong></p>
+            </article>
+            <article>
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span>
+                <p>Added in the last 7 days <strong><%= recentStudents %></strong></p>
+            </article>
+        </div>
+
+        <div class="columns">
+            <section class="panel">
+                <h2>Students per Course</h2>
+                <p class="hint">Share of all registered students</p>
+                <% if (courses.length === 0) { %>
+                    <p class="label">No student records found.</p>
+                <% } %>
+                <% courses.forEach(([course, count]) => { %>
+                    <div class="course">
+                        <div><span><%= course %></span><span><%= count %> <small>(<%= Math.round(count / totalStudents * 100) %>%)</small></span></div>
+                        <progress value="<%= count %>" max="<%= totalStudents %>"></progress>
+                    </div>
+                <% }); %>
+            </section>
+
+            <section class="panel">
+                <h2>Student Information</h2>
+                <p class="hint">Most recently added</p>
+                <div class="profile">
+                    <span class="avatar"><%= String(student.name).trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase() %></span>
+                    <b><%= student.name %></b>
+                </div>
+                <dl>
+                    <div><dt>Course:</dt><dd><%= student.course %></dd></div>
+                    <div><dt>Year Level:</dt><dd><%= student.year %></dd></div>
+                </dl>
+            </section>
+        </div>
     </div>
 
-    <%- include('partials/footer') %> 
-</body> 
+    <%- include('partials/footer') %>
+</body>
 </html>
