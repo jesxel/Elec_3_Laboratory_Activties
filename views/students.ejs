@@ -9,11 +9,13 @@
 
     <%- include('partials/header') %>
 
+    <div class="page">
     <h1>Student List</h1>
 
     <% if (students.length === 0) { %>
-        <p>No student records found.</p>
+        <p class="empty">No student records found.</p>
     <% } else { %>
+        <div class="table-wrap">
         <table border="1" cellpadding="8" cellspacing="0">
             <thead>
                 <tr>
@@ -40,8 +42,10 @@
                 <% }); %>
             </tbody>
         </table>
-        <p>There are students registered in the system.</p>
+        </div>
+        <p class="note">There are students registered in the system.</p>
     <% } %>
+    </div>
 
     <%- include('partials/footer') %>
 </body>

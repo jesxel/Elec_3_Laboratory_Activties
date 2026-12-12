@@ -13,14 +13,16 @@
     <main>
         <h1>Welcome, <%= student.name %></h1>
 
-        <p>Course: <%= student.course %></p>
-        <p>Year Level: <%= student.year %></p>
+        <div class="stats">
+        <p><span class="label">Course:</span> <%= student.course %></p>
+        <p><span class="label">Year Level:</span> <%= student.year %></p>
 
         <% if (students.length > 0) { %>
-            <p>Total Students: <%= students.length %></p>
+            <p><span class="label">Total Students:</span> <%= students.length %></p>
         <% } else { %>
-            <p>Total Students: 0</p>
+            <p><span class="label">Total Students:</span> 0</p>
         <% } %>
+        </div>
     </main>
 
     <%- include('partials/footer') %>

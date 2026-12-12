@@ -195,3 +195,106 @@ Content-Type: application/json
   "section": "A",
   "contactNumber": "12345"
 }
+
+###After Final Challenge Test Cases
+### Extra student 1
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00005",
+  "name": "Pedro Reyes",
+  "email": "pedro@example.com",
+  "course": "BSIT",
+  "year": 3,
+  "section": "C",
+  "contactNumber": "09987654321"
+}
+
+### Extra student 2
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "2026-00006",
+  "name": "Ana Cruz",
+  "email": "ana@example.com",
+  "course": "BSBA",
+  "year": 2,
+  "section": "B",
+  "contactNumber": "09111222333"
+}
+
+###Worksheet 5
+
+### TEST 1: Generate a token
+# @name getToken
+POST http://localhost:3443/auth/demo-token
+
+
+### TEST 2: No token (expect 401)
+GET http://localhost:3443/students
+
+### TEST 3: Invalid token (expect 401)
+GET http://localhost:3443/students
+Authorization: Bearer this-is-an-invalid-token
+
+
+### Save the token from Test 1
+@token = {{getToken.response.body.token}}
+
+
+### TEST 4: Valid token
+GET http://localhost:3443/students
+Authorization: Bearer {{token}}
+
+### TEST 5a: Add a student 
+# @name createStudent
+POST http://localhost:3443/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": "2024-00006",
+  "name": "test6@example.com",
+  "email": "test6.student@example.com",
+  "course": "BSIT",
+  "year": 2,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### Save the new student's id
+@studentId = 6b1d2d144c97276a1d41ca9f
+
+### TEST 5b: Get the student by id (expect 200)
+GET http://localhost:3443/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### TEST 5c: Update the student (expect 200)
+PUT http://localhost:3443/students/{{studentId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": "2024-00006",
+  "name": "Rage Del Fierro",
+  "email": "rage@example.com",
+  "course": "BSIT",
+  "year": 4,
+  "section": "C",
+  "contactNumber": "09167449789"
+}
+
+### TEST 5d: Delete the student (expect 200)
+DELETE http://localhost:3443/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+
+### TEST 4: Valid token
+GET http://localhost:3443/students
+Authorization: Bearer {{token}}
+Accept-Encoding: gzip
+
+### Health check
+GET http://localhost:3443/health
