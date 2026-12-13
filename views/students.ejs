@@ -7,10 +7,22 @@
 </head>
 <body>
 
-    <%- include('partials/header') %>
+    <%- include('partials/header', { active: 'students' }) %>
+
+    <style>
+        .person { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+        .avatar-sm { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%;
+                     background: var(--tint); color: var(--accent); font-size: .75rem; font-weight: 700; }
+        .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--tint);
+                 color: var(--accent); font-size: .8rem; font-weight: 700; }
+        td.email { color: var(--muted); }
+        td.section { text-transform: uppercase; }
+        td.num { font-variant-numeric: tabular-nums; }
+    </style>
 
     <section class="hero">
         <div>
+            <span class="eyebrow">Students &middot; Records</span>
             <h1>Student List</h1>
             <p>All registered student records</p>
         </div>
@@ -22,7 +34,7 @@
         <p class="empty">No student records found.</p>
     <% } else { %>
         <div class="table-wrap">
-        <table border="1" cellpadding="8" cellspacing="0">
+        <table>
             <thead>
                 <tr>
                     <th>Student ID</th>
@@ -38,12 +50,17 @@
                 <% students.forEach(student => { %>
                     <tr>
                         <td><%= student.studentId %></td>
-                        <td><%= student.name %></td>
-                        <td><%= student.email %></td>
-                        <td><%= student.course %></td>
-                        <td><%= student.year %></td>
-                        <td><%= student.section %></td>
-                        <td><%= student.contactNumber %></td>
+                        <td>
+                            <div class="person">
+                                <span class="avatar-sm"><%= String(student.name).trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase() %></span>
+                                <span><%= student.name %></span>
+                            </div>
+                        </td>
+                        <td class="email"><%= student.email %></td>
+                        <td><span class="badge"><%= student.course %></span></td>
+                        <td class="num"><%= student.year %></td>
+                        <td class="section"><%= student.section %></td>
+                        <td class="num"><%= student.contactNumber %></td>
                     </tr>
                 <% }); %>
             </tbody>

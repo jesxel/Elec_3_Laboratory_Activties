@@ -1,66 +1,156 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-    :root { --bg:#f4f6fb; --surface:#fff; --ink:#14213d; --muted:#5b6478; --line:#e1e5ee; --accent:#2f55d4; --tint:#ebefff; }
+    :root {
+        --bg: #f3f5fa;
+        --surface: #fff;
+        --ink: #14213d;
+        --ink-soft: #1b2c57;
+        --muted: #5b6478;
+        --line: #e4e8f0;
+        --accent: #2f55d4;
+        --accent-dark: #2446b8;
+        --tint: #ebefff;
+        --radius: 18px;
+        --shadow-sm: 0 1px 2px rgba(20,33,61,.06), 0 1px 3px rgba(20,33,61,.05);
+        --shadow: 0 8px 24px rgba(20,33,61,.08);
+        --shadow-lg: 0 16px 36px rgba(20,33,61,.15);
+        --max: 1600px;
+        --gutter: clamp(16px, 3vw, 40px);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
-           font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+           font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+           -webkit-font-smoothing: antialiased; }
 
-    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .bar { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap;
-           align-items: center; justify-content: space-between; gap: 12px; }
-    .site-header h1 { font-size: 1.05rem; font-weight: 700; }
-    nav { display: flex; gap: 4px; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 6px 14px; border-radius: 8px; }
-    nav a:hover { background: var(--tint); color: var(--accent); }
-    nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* ---------- Navbar ---------- */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(20,33,61,.94);
+                   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+                   border-bottom: 1px solid rgba(255,255,255,.08); }
+    .bar { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); height: 64px;
+           display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px;
+                  background: linear-gradient(135deg, #5a7df2, #2f55d4); color: #fff;
+                  box-shadow: 0 4px 12px rgba(47,85,212,.45); }
+    .brand-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+                      stroke-linecap: round; stroke-linejoin: round; }
+    .site-header h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; color: #fff; }
 
-    main, .page { display: block; flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+    nav { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.06); }
+    nav a { display: flex; align-items: center; gap: 8px; color: #b9c3dc; text-decoration: none;
+            font-weight: 500; font-size: .93rem; padding: 8px 16px; border-radius: 10px;
+            transition: background .15s, color .15s, box-shadow .15s; }
+    nav a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
+                stroke-linecap: round; stroke-linejoin: round; }
+    nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    /* Current page: solid white pill so it is obvious at a glance */
+    nav a.active { position: relative; background: #fff; color: var(--ink); font-weight: 800;
+                   box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+    nav a.active svg { color: var(--accent); }
+    /* blue "you are here" tab marker on the bottom edge of the bar */
+    nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 34px; height: 4px;
+                          margin-left: -17px; border-radius: 4px 4px 0 0; background: #5a7df2; }
+    nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    /* ---------- Page containers ---------- */
+    main, .page { display: block; flex: 1; width: 100%; max-width: var(--max); margin: 0 auto;
+                  padding: 32px var(--gutter) 40px; }
     main .page { padding: 0; }
     .page h1, main > h1 { font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px; }
     .page h2 { font-size: 1.1rem; margin-bottom: 12px; }
     .subtitle { color: var(--muted); margin-bottom: 32px; }
 
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; color: #fff;
+            background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+            padding: 32px 0 104px; }
+    .hero::after { content: ""; position: absolute; right: -80px; top: -120px; width: 400px; height: 400px;
+                   border-radius: 50%; background: radial-gradient(circle, rgba(90,125,242,.38), transparent 70%);
+                   pointer-events: none; }
+    .hero > div { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    .hero h1 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 800; line-height: 1.2;
+               letter-spacing: -0.02em; margin-bottom: 6px; }
+    .hero p { color: #c5cde0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 4px 12px;
+               border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+               color: #dfe6ff; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399;
+                       box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
+    .page.overlap { position: relative; z-index: 2; padding-top: 0; margin-top: -72px; }
+
+    /* ---------- Generic cards / stats (used by older pages) ---------- */
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; max-width: 560px; }
     .card p { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
     .label { color: var(--muted); }
-
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
-    .stats p { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-weight: 600; font-size: 1.25rem; }
+    .stats p { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+               font-weight: 600; font-size: 1.25rem; }
     .stats .label { display: block; font-size: 0.9rem; font-weight: 500; }
 
-    .table-wrap { margin-top: 24px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border: 0; border-collapse: collapse; font-size: 0.93rem; }
-    th, td { border: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; text-align: left; white-space: nowrap; }
-    th { background: var(--tint); color: var(--accent); font-weight: 600; }
+    /* ---------- Table ---------- */
+    .table-wrap { margin-top: 24px; overflow: auto; max-height: calc(100vh - 170px); background: var(--surface);
+                  border: 1px solid var(--line); border-radius: var(--radius); }
+    table { width: 100%; border: 0; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; }
+    th, td { border: 0; border-bottom: 1px solid var(--line); padding: 14px 20px; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 1; background: var(--tint); color: var(--accent);
+         font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    tbody tr { transition: background .12s; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: var(--bg); }
+    tbody tr:hover { background: #f7f9ff; }
     td:first-child { font-variant-numeric: tabular-nums; font-weight: 600; }
     .note { margin-top: 16px; color: var(--muted); font-size: 0.9rem; }
     .empty { margin-top: 24px; padding: 48px 24px; text-align: center; color: var(--muted);
-             background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+             background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+    .overlap .table-wrap, .overlap .empty { margin-top: 0; border: 0; box-shadow: var(--shadow-lg); }
 
-    .site-footer { border-top: 1px solid var(--line); padding: 20px 24px; text-align: center; color: var(--muted); font-size: 0.875rem; }
-    .site-header { background: var(--ink); border: 0; }
-    .bar { padding-top: 18px; padding-bottom: 18px; }
-    .site-header h1 { color: #fff; }
-    nav a { color: #c5cde0; }
-    nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
-    nav a:focus-visible { outline-color: #fff; }
-    .hero { background: var(--ink); color: #fff; border-top: 1px solid rgba(255,255,255,.12); padding: 40px 24px 104px; }
-    .hero > div { max-width: 1052px; margin: 0 auto; }
-    .hero h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .hero p { color: #c5cde0; }
-    .page.overlap { padding-top: 0; margin-top: -64px; }
-    .overlap .table-wrap, .overlap .empty { margin-top: 0; border: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(20,33,61,.1); }
+    /* ---------- Footer ---------- */
+    .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 18px var(--gutter);
+                   text-align: center; color: var(--muted); font-size: 0.875rem; }
+
+    @media (max-width: 640px) {
+        .bar { height: 58px; }
+        .site-header h1 { display: none; }
+        nav { flex: 1; justify-content: center; }
+        nav a { flex: 1; justify-content: center; padding: 8px 12px; }
+        th, td { padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
 </style>
 
+<% const __tab = (typeof active !== 'undefined') ? active : ''; %>
 <header class="site-header">
     <div class="bar">
-        <h1>My Express Application</h1>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/students/view">Students</a>
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></span>
+            <h1>My Express Application</h1>
+        </div>
+        <nav aria-label="Main">
+            <a href="/" data-match="/"<%- __tab === 'home' ? ' class="active" aria-current="page"' : '' %>>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20h14V9.5"/></svg>
+                Home
+            </a>
+            <a href="/students/view" data-match="/students"<%- __tab === 'students' ? ' class="active" aria-current="page"' : '' %>>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.5.6 4 2.6 4 6"/></svg>
+                Students
+            </a>
         </nav>
     </div>
 </header>
+
+<script>
+    // Fallback only: the pages already mark the active tab on the server side
+    (function () {
+        if (document.querySelector('nav a.active')) return;
+        var path = location.pathname.replace(/\/+$/, '') || '/';
+        document.querySelectorAll('nav a[data-match]').forEach(function (a) {
+            var m = a.getAttribute('data-match');
+            var on = m === '/' ? path === '/' : path.indexOf(m) === 0;
+            if (on) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+        });
+    })();
+</script>
