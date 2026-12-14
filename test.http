@@ -1,301 +1,162 @@
-###Get books
-GET http://localhost:3000/books/
-Authorization: Bearer 12345
-x-user-role: Faculty 
+@base = http://localhost:3443
+@token = {{getToken.response.body.token}}
+@id = 6b1fccdfcb73a14fe7804bd5
+@cid = {{cacheNew.response.body.student._id}}
 
-###Add books
-POST http://localhost:3000/books
+### 0 Token 
+# @name getToken
+POST {{base}}/auth/demo-token
+
+### WORKSHEET 4
+
+### 4.1 Create (201)
+# @name create
+POST {{base}}/students
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "id": 8,
-  "book_title": "Lucy and the Prince of Peace",
-  "author": "Kalebhee",
-  "category": "Fiction",
-  "publication_year": 2016,
-  "availability": "borrowed"
-}
-
-###Update books
-PUT http://localhost:3000/books/8
-Content-Type: application/json
-
-{
-   "id": 8, 
-   "book_title": "Lucy and the Prince of Peace", 
-   "author": "Kreiah", 
-   "category": "Fiction", 
-   "publication_year": 1920, 
-   "availability": "borrowed"
-}
-
-
-###Delete books
-DELETE http://localhost:3000/books/8
-
-@baseUrl = http://localhost:3443
-@studentId = 6b17892f8080ef48f8465eec
-### 1 Create a student
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "name": "Jade Francisco",
-  "email": "sajademple@example.com",
+  "studentId": "2026-90001",
+  "name": "Shan De Vera",
+  "email": "shan@example.com",
   "course": "BSIT",
-  "year": 4
+  "year": 4,
+  "section": "A",
+  "contactNumber": "09123478239"
 }
 
-### 2 Read all students
-GET {{baseUrl}}/students
+### 4.2 Read all 
+GET {{base}}/students
+Authorization: Bearer {{token}}
 
-### 3 Read one student
-GET {{baseUrl}}/students/{{studentId}}
-
-### 4 Update the student
-PUT {{baseUrl}}/students/{{studentId}}
+### 4.4 Update 
+PUT {{base}}/students/{{id}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Jade Francisco",
-  "email": "jademple@example.com",
-  "course": "BSBA",
-  "year": 4
+  "studentId": "2026-00010",
+  "name": "Shan De Vera Updated",
+  "email": "shan@example.com",
+  "course": "BSIT",
+  "year": 4,
+  "section": "B",
+  "contactNumber": "09123478239"
 }
 
-### 5 Duplicate email
-POST {{baseUrl}}/students
+### 4.5 Duplicate email 
+POST {{base}}/students
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Jade Francisco",
-  "email": "jademple@example.com",
-  "course": "BSBA",
-  "year": 4
+  "studentId": "2026-00011",
+  "name": "Ashlee De Vera",
+  "email": "shan@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "B",
+  "contactNumber": "09123456789"
 }
 
-### 6 Invalid request body
-POST {{baseUrl}}/students
+### 4.6 Duplicate studentId 
+POST {{base}}/students
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
+  "studentId": "2026-00010",
+  "name": "Jacob Soriano",
+  "email": "dup.id@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### 4.7 Invalid body 
+POST {{base}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "123",
   "name": "",
   "email": "not-an-email",
   "course": "",
-  "year": 10
-}
-
-### 7 Invalid ID format
-GET {{baseUrl}}/students/not-a-valid-id
-
-### 8 Delete the created record
-DELETE {{baseUrl}}/students/{{studentId}}
-
-### 9 Confirm the record no longer exists 
-GET {{baseUrl}}/students/{{studentId}}
-
-### 10 Delete the same ID again
-DELETE {{baseUrl}}/students/{{studentId}}
-
-###Final Challenge Test Cases
-
-### FC1 Create with new fields 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "studentId": "2026-00001",
-  "name": "Maria Deborah",
-  "email": "mariad@example.com",
-  "course": "BSIT",
-  "year": 4,
-  "section": "A",
-  "contactNumber": "09143345679"
-}
-
-### FC2 Update with new fields 
-PUT {{baseUrl}}/students/{{studentId}}
-Content-Type: application/json
-
-{
-  "studentId": "2026-00001",
-  "name": "Maria Santos",
-  "email": "mariad@example.com",
-  "course": "BSIT",
-  "year": 4,
-  "section": "B",
-  "contactNumber": "09143345679"
-}
-
-### FC3 Missing studentId 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "name": "No Id",
-  "email": "noid@example.com",
-  "course": "BSIT",
-  "year": 1,
-  "section": "A",
-  "contactNumber": "09123456789"
-}
-
-### FC4 Duplicate studentId 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "studentId": "2026-00001",
-  "name": "Dup Id",
-  "email": "dupid@example.com",
-  "course": "BSIT",
-  "year": 1,
-  "section": "A",
-  "contactNumber": "09123456789"
-}
-
-### FC5 Invalid email 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "studentId": "2026-00002",
-  "name": "Bad Email",
-  "email": "not-an-email",
-  "course": "BSIT",
-  "year": 1,
-  "section": "A",
-  "contactNumber": "09123456789"
-}
-
-### FC6 Invalid year 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "studentId": "2026-00003",
-  "name": "Bad Year",
-  "email": "badyear@example.com",
-  "course": "BSIT",
-  "year": 9,
-  "section": "A",
-  "contactNumber": "09123456789"
-}
-
-### FC7 Invalid contact number 
-POST {{baseUrl}}/students
-Content-Type: application/json
-
-{
-  "studentId": "2026-00004",
-  "name": "Bad Contact",
-  "email": "badcontact@example.com",
-  "course": "BSIT",
-  "year": 1,
-  "section": "A",
+  "year": 10,
+  "section": "",
   "contactNumber": "12345"
 }
 
-###After Final Challenge Test Cases
-### Extra student 1
-POST {{baseUrl}}/students
-Content-Type: application/json
+### 4.8 Invalid ID 
+GET {{base}}/students/not-a-valid-id
+Authorization: Bearer {{token}}
 
-{
-  "studentId": "2026-00005",
-  "name": "Pedro Reyes",
-  "email": "pedro@example.com",
-  "course": "BSIT",
-  "year": 3,
-  "section": "C",
-  "contactNumber": "09987654321"
-}
+### 4.9 Delete 
+DELETE {{base}}/students/{{id}}
+Authorization: Bearer {{token}}
 
-### Extra student 2
-POST {{baseUrl}}/students
-Content-Type: application/json
+### 4.10 Read deleted 
+GET {{base}}/students/{{id}}
+Authorization: Bearer {{token}}
 
-{
-  "studentId": "2026-00006",
-  "name": "Ana Cruz",
-  "email": "ana@example.com",
-  "course": "BSBA",
-  "year": 2,
-  "section": "B",
-  "contactNumber": "09111222333"
-}
+### WORKSHEET 5
 
-###Worksheet 5
+### 5.1 Walang token 
+GET {{base}}/students
 
-### TEST 1: Generate a token
-# @name getToken
-POST http://localhost:3443/auth/demo-token
-
-
-### TEST 2: No token 
-GET http://localhost:3443/students
-
-### TEST 3: Invalid token 
-GET http://localhost:3443/students
+### 5.2 Maling token 
+GET {{base}}/students
 Authorization: Bearer this-is-an-invalid-token
 
-
-### Save the token from Test 1
-@token = {{getToken.response.body.token}}
-
-
-### TEST 4: Valid token
-GET http://localhost:3443/students
+### 5.3 Valid token 
+GET {{base}}/students
 Authorization: Bearer {{token}}
 
-### TEST 5a: Add a student 
-# @name createStudent
-POST http://localhost:3443/students
-Content-Type: application/json
-Authorization: Bearer {{token}}
+### WORKSHEET 6
 
-{
-  "studentId": "2024-00007",
-  "name": "Lito Del Fierro",
-  "email": "lito.student@example.com",
-  "course": "BSIT",
-  "year": 2,
-  "section": "A",
-  "contactNumber": "09123456799"
-}
+### 6.1 Health (200)
+GET {{base}}/health
 
-### Save the new student's id
-@studentId = 6b1e9e8c1a08d9890a387e28
-
-### TEST 5b: Get the student by id 
-GET http://localhost:3443/students/{{studentId}}
-Authorization: Bearer {{token}}
-
-### TEST 5c: Update the student 
-PUT http://localhost:3443/students/{{studentId}}
-Content-Type: application/json
-Authorization: Bearer {{token}}
-
-{
-  "studentId": "2024-00003",
-  "name": "Leslie De Guzman",
-  "email": "leslie@example.com",
-  "course": "BSIT",
-  "year": 4,
-  "section": "C",
-  "contactNumber": "09167449789"
-}
-
-### TEST 5d: Delete the student 
-DELETE http://localhost:3443/students/{{studentId}}
-Authorization: Bearer {{token}}
-
-
-### TEST 4: Valid token
-GET http://localhost:3443/students
+### 6.2 Get students + compression 
+GET {{base}}/students
 Authorization: Bearer {{token}}
 Accept-Encoding: gzip
 
-### Health check
-GET http://localhost:3443/health
+### 6.3 Add
+# @name cacheNew
+POST {{base}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "2026-90003",
+  "name": "Cache Demo",
+  "email": "cache.demo@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### 6.4 Update
+PUT {{base}}/students/{{cid}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "2026-90003",
+  "name": "Cache Demo Updated",
+  "email": "cache.demo@example.com",
+  "course": "BSIT",
+  "year": 1,
+  "section": "A",
+  "contactNumber": "09123456789"
+}
+
+### 6.5 Delete
+DELETE {{base}}/students/{{cid}}
+Authorization: Bearer {{token}}
+
 
