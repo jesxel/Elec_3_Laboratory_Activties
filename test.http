@@ -29,7 +29,7 @@ Content-Type: application/json
 GET {{base}}/students
 Authorization: Bearer {{token}}
 
-### 4.4 Update 
+### 4.3 Update 
 PUT {{base}}/students/{{id}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -44,7 +44,7 @@ Content-Type: application/json
   "contactNumber": "09123478239"
 }
 
-### 4.5 Duplicate email 
+### 4.4 Duplicate email 
 POST {{base}}/students
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -59,7 +59,7 @@ Content-Type: application/json
   "contactNumber": "09123456789"
 }
 
-### 4.6 Duplicate studentId 
+### 4.5 Duplicate studentId 
 POST {{base}}/students
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -74,7 +74,7 @@ Content-Type: application/json
   "contactNumber": "09123456789"
 }
 
-### 4.7 Invalid body 
+### 4.6 Invalid body 
 POST {{base}}/students
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -89,15 +89,15 @@ Content-Type: application/json
   "contactNumber": "12345"
 }
 
-### 4.8 Invalid ID 
+### 4.7 Invalid ID 
 GET {{base}}/students/not-a-valid-id
 Authorization: Bearer {{token}}
 
-### 4.9 Delete 
+### 4.8 Delete 
 DELETE {{base}}/students/{{id}}
 Authorization: Bearer {{token}}
 
-### 4.10 Read deleted 
+### 4.9 Read deleted 
 GET {{base}}/students/{{id}}
 Authorization: Bearer {{token}}
 
