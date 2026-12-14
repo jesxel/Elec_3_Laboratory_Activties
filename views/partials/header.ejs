@@ -25,7 +25,6 @@
            font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
            -webkit-font-smoothing: antialiased; }
 
-    /* ---------- Navbar ---------- */
     .site-header { position: sticky; top: 0; z-index: 50; background: rgba(20,33,61,.94);
                    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
                    border-bottom: 1px solid rgba(255,255,255,.08); }
@@ -46,16 +45,13 @@
     nav a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
                 stroke-linecap: round; stroke-linejoin: round; }
     nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
-    /* Current page: solid white pill so it is obvious at a glance */
     nav a.active { position: relative; background: #fff; color: var(--ink); font-weight: 800;
                    box-shadow: 0 6px 18px rgba(0,0,0,.3); }
     nav a.active svg { color: var(--accent); }
-    /* blue "you are here" tab marker on the bottom edge of the bar */
     nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 34px; height: 4px;
                           margin-left: -17px; border-radius: 4px 4px 0 0; background: #5a7df2; }
     nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-    /* ---------- Page containers ---------- */
     main, .page { display: block; flex: 1; width: 100%; max-width: var(--max); margin: 0 auto;
                   padding: 32px var(--gutter) 40px; }
     main .page { padding: 0; }
@@ -63,7 +59,6 @@
     .page h2 { font-size: 1.1rem; margin-bottom: 12px; }
     .subtitle { color: var(--muted); margin-bottom: 32px; }
 
-    /* ---------- Hero ---------- */
     .hero { position: relative; overflow: hidden; color: #fff;
             background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
             padding: 32px 0 104px; }
@@ -81,7 +76,6 @@
                        box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
     .page.overlap { position: relative; z-index: 2; padding-top: 0; margin-top: -72px; }
 
-    /* ---------- Generic cards / stats (used by older pages) ---------- */
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; max-width: 560px; }
     .card p { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
     .label { color: var(--muted); }
@@ -90,7 +84,6 @@
                font-weight: 600; font-size: 1.25rem; }
     .stats .label { display: block; font-size: 0.9rem; font-weight: 500; }
 
-    /* ---------- Table ---------- */
     .table-wrap { margin-top: 24px; overflow: auto; max-height: calc(100vh - 170px); background: var(--surface);
                   border: 1px solid var(--line); border-radius: var(--radius); }
     table { width: 100%; border: 0; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; }
@@ -106,7 +99,6 @@
              background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
     .overlap .table-wrap, .overlap .empty { margin-top: 0; border: 0; box-shadow: var(--shadow-lg); }
 
-    /* ---------- Footer ---------- */
     .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 18px var(--gutter);
                    text-align: center; color: var(--muted); font-size: 0.875rem; }
 
@@ -143,7 +135,6 @@
 </header>
 
 <script>
-    // Fallback only: the pages already mark the active tab on the server side
     (function () {
         if (document.querySelector('nav a.active')) return;
         var path = location.pathname.replace(/\/+$/, '') || '/';

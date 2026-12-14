@@ -12,11 +12,9 @@ const cacheStudents = (req, res, next) => {
         return res.status(200).json(cachedData); 
     } 
  
-    // Keep the original res.json method. 
     const originalJson = res.json.bind(res); 
  
     res.json = (data) => { 
-        // Cache only successful responses. 
         if (res.statusCode === 200) { 
             studentCache.set('all_students', data); 
         } 

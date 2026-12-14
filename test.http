@@ -63,7 +63,7 @@ Content-Type: application/json
   "year": 4
 }
 
-### 5 Duplicate email (expect 409, run BEFORE deleting)
+### 5 Duplicate email
 POST {{baseUrl}}/students
 Content-Type: application/json
 
@@ -74,7 +74,7 @@ Content-Type: application/json
   "year": 4
 }
 
-### 6 Invalid request body (expect 400)
+### 6 Invalid request body
 POST {{baseUrl}}/students
 Content-Type: application/json
 
@@ -85,16 +85,16 @@ Content-Type: application/json
   "year": 10
 }
 
-### 7 Invalid ID format (expect 400)
+### 7 Invalid ID format
 GET {{baseUrl}}/students/not-a-valid-id
 
-### 8 Delete the created record (expect 200)
+### 8 Delete the created record
 DELETE {{baseUrl}}/students/{{studentId}}
 
-### 9 Confirm the record no longer exists (expect 404)
+### 9 Confirm the record no longer exists 
 GET {{baseUrl}}/students/{{studentId}}
 
-### 10 Delete the same ID again (expect 404)
+### 10 Delete the same ID again
 DELETE {{baseUrl}}/students/{{studentId}}
 
 ###Final Challenge Test Cases
@@ -232,10 +232,10 @@ Content-Type: application/json
 POST http://localhost:3443/auth/demo-token
 
 
-### TEST 2: No token (expect 401)
+### TEST 2: No token 
 GET http://localhost:3443/students
 
-### TEST 3: Invalid token (expect 401)
+### TEST 3: Invalid token 
 GET http://localhost:3443/students
 Authorization: Bearer this-is-an-invalid-token
 
@@ -255,38 +255,38 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "studentId": "2024-00006",
-  "name": "test6@example.com",
-  "email": "test6.student@example.com",
+  "studentId": "2024-00007",
+  "name": "Lito Del Fierro",
+  "email": "lito.student@example.com",
   "course": "BSIT",
   "year": 2,
   "section": "A",
-  "contactNumber": "09123456789"
+  "contactNumber": "09123456799"
 }
 
 ### Save the new student's id
-@studentId = 6b1d2d144c97276a1d41ca9f
+@studentId = 6b1e9e8c1a08d9890a387e28
 
-### TEST 5b: Get the student by id (expect 200)
+### TEST 5b: Get the student by id 
 GET http://localhost:3443/students/{{studentId}}
 Authorization: Bearer {{token}}
 
-### TEST 5c: Update the student (expect 200)
+### TEST 5c: Update the student 
 PUT http://localhost:3443/students/{{studentId}}
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "studentId": "2024-00006",
-  "name": "Rage Del Fierro",
-  "email": "rage@example.com",
+  "studentId": "2024-00003",
+  "name": "Leslie De Guzman",
+  "email": "leslie@example.com",
   "course": "BSIT",
   "year": 4,
   "section": "C",
   "contactNumber": "09167449789"
 }
 
-### TEST 5d: Delete the student (expect 200)
+### TEST 5d: Delete the student 
 DELETE http://localhost:3443/students/{{studentId}}
 Authorization: Bearer {{token}}
 
@@ -298,3 +298,4 @@ Accept-Encoding: gzip
 
 ### Health check
 GET http://localhost:3443/health
+

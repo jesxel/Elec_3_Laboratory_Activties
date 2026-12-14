@@ -82,7 +82,6 @@ app.get('/', async (req, res, next) => {
     try {
         const students = await Student.find().select('name course year createdAt').sort({ createdAt: -1 }).lean();
 
-        // count students per course
         const perCourse = {};
         students.forEach(s => {
             const course = s.course.toUpperCase();
@@ -201,7 +200,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Protected: Rate limiter -> JWT check -> student routes
 app.use('/students', apiLimiter, authMiddleware, studentRoutes);
 
 app.use(errorHandler);
@@ -210,7 +208,7 @@ app.use(errorHandler);
 const startServer = async () => {
     try {
         await connectDB();
-        await Student.init(); // wait for the unique email index
+        await Student.init(); 
         app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });

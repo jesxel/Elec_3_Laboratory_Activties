@@ -10,7 +10,6 @@
     <style>
         @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-        /* ---------- Stat cards ---------- */
         .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
         .stat { --g1: #3b63e8; --g2: #2446b8; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px;
                 min-height: 200px; padding: 24px 26px; border-radius: var(--radius); color: #fff;
@@ -40,7 +39,6 @@
         progress.meter::-webkit-progress-value { background: #fff; border-radius: 8px; }
         progress.meter::-moz-progress-bar { background: #fff; border-radius: 8px; }
 
-        /* ---------- Panels ---------- */
         .panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
                  box-shadow: var(--shadow); padding: 30px; animation: rise .6s backwards; }
         .columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
@@ -49,7 +47,6 @@
         .panel h2 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 2px; }
         .hint { color: var(--muted); font-size: .9rem; margin-bottom: 26px; }
 
-        /* Students per course */
         .course { --c: #2f55d4; margin-bottom: 24px; }
         .course:last-child { margin-bottom: 0; }
         .course:nth-of-type(4n+2) { --c: #7c3aed; }
@@ -66,7 +63,6 @@
         progress::-webkit-progress-value { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, white), var(--c)); border-radius: 12px; }
         progress::-moz-progress-bar { background: var(--c); border-radius: 12px; }
 
-        /* Student information */
         .profile { display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 16px; color: #fff;
                    background: linear-gradient(135deg, var(--ink), #2446b8); position: relative; overflow: hidden; }
         .profile::after { content: ""; position: absolute; right: -30px; top: -40px; width: 140px; height: 140px;
@@ -171,7 +167,6 @@
     </div>
 
     <script>
-        // Count-up animation for the stat numbers (display only)
         (function () {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             document.querySelectorAll('[data-count]').forEach(function (el) {
